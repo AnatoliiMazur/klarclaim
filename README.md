@@ -1,5 +1,7 @@
 # KlarClaim
 
+[![CI](https://github.com/AnatoliiMazur/klarclaim/actions/workflows/ci.yml/badge.svg)](https://github.com/AnatoliiMazur/klarclaim/actions/workflows/ci.yml)
+
 **Back office of a fictional Swiss health insurer.** Policyholders submit medical bills; handlers decide them. A tested Java engine calculates the deductible (*Franchise*) and the 10% co-pay (*Selbstbehalt*). Large claims need a second handler (four-eyes). An AI assistant answers only from Swiss health-insurance law (KVG/KVV/KLV) and cites the exact article.
 
 > 🚧 **Work in progress** — started November 2026. Fictional insurer "Musterkasse AG", synthetic data only, not legal advice.
