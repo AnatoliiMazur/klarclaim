@@ -1,6 +1,6 @@
 # 001 — Domain: deductible and co-pay calculation (adults)
 
-Status: Draft
+Status: Approved
 Owner: Anatolii (domain + tests written by hand)
 ai-may-implement-domain: false
 Milestone: W1 (30.11–06.12.2026)
@@ -25,16 +25,23 @@ As a **claims handler**, I want the system to calculate how much Musterkasse rei
 | 4 | 300 | 300 | 695 | 100.00 | **95.00** | Only 5 co-pay left until the 700 cap |
 | 5 | 300 | 300 | 700 | 100.00 | **100.00** | Co-pay cap reached — full reimbursement |
 | 6 | 2'500 | 0 | 0 | 2'500.00 | **0.00** | Exactly fills the deductible |
-| 7 | 300 | 300 | 0 | 33.33 | **30.00** | 10% of 33.33 = 3.333 → payout 29.997 → rounded to 0.05 = 30.00 (decide and document the rounding step!) |
+| 7 | 300 | 300 | 0 | 33.33 | **30.00** | 10% of 33.33 = 3.333 → payout 29.997 → rounded to 0.05 = 30.00; co-pay part = 33.33 − 30.00 = 3.33 (co-pay absorbs the rounding, see Decision 1) |
+| 8 | 300 | 0 | 0 | 10'000.00 | **9'000.00** | 300 finishes the deductible; 10% of 9'700 = 970, but capped at 700; 9'700 − 700 |
 
 Given a policy with deductible D, deductible used U and co-pay paid P,
 When a bill of amount A is calculated,
-Then the payout, the deductible part and the co-pay part match the table, and deductible part + co-pay part + payout = A (before rounding).
+Then the payout, the deductible part and the co-pay part match the table, and deductible part + co-pay part + payout = A exactly (after rounding).
 
 Negative cases:
 - Bill amount ≤ 0 → `IllegalArgumentException` (or a domain exception) with a clear message.
 - Deductible not in the allowed adult list → rejected when creating `CostShareRules`/policy.
-- Money with more than 2 decimals on input → rejected or normalised (decide, write it in the glossary).
+- Money with more than 2 decimals (e.g. 33.333) → rejected when creating `Money` (Decision 2).
+- Deductible used greater than the deductible (D 300, U 400) → rejected.
+- Co-pay already paid greater than the adult cap (P 750, cap 700) → rejected.
+
+## Decisions (owner, 30.11.2026)
+1. **Rounding:** only the final payout is rounded to 0.05 (`HALF_UP`). The deductible part is exact; the co-pay part = bill − deductible part − rounded payout, so it absorbs the rounding difference and the three parts always add up to the bill.
+2. **More than 2 decimals:** rejected, not normalised. A bill never has fractions of a Rappen, so it is an input error; silently fixing money is dangerous. The UI and the API (Bean Validation) also check it, but `Money` is the last line of defence.
 
 ## Design (owner decides; suggestions only)
 - `Money` (record wrapping BigDecimal, CHF only): `plus`, `minus`, `percent`, `min`, `roundTo5Rappen()`, `isZero`.
@@ -51,5 +58,5 @@ Negative cases:
 Children, hospital days, persistence, REST, UI, multiple currencies.
 
 ## Open questions for the human
-1. Rounding: round only the final payout, or each part? (Real insurers round the payout; write your choice in ADR or glossary.)
+1. ~~Rounding: round only the final payout, or each part?~~ → answered, see Decision 1.
 2. Does the co-pay cap count per policyholder per calendar year even if the deductible level changed mid-year? (Assume no mid-year change in MVP.)
