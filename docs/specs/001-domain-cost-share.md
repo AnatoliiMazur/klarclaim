@@ -42,6 +42,7 @@ Negative cases:
 ## Decisions (owner, 30.11.2026)
 1. **Rounding:** only the final payout is rounded to 0.05 (`HALF_UP`). The deductible part is exact; the co-pay part = bill − deductible part − rounded payout, so it absorbs the rounding difference and the three parts always add up to the bill.
 2. **More than 2 decimals:** rejected, not normalised. A bill never has fractions of a Rappen, so it is an input error; silently fixing money is dangerous. The UI and the API (Bean Validation) also check it, but `Money` is the last line of defence.
+3. **Intermediate amounts** (e.g. 10% of 33.33 = 3.333): `Money` always holds exactly 2 decimals. The calculator does intermediate maths in plain `BigDecimal` and turns the result into `Money` only through rounding to 0.05. So every `Money` object is always valid, and `equals` is safe.
 
 ## Design (owner decides; suggestions only)
 - `Money` (record wrapping BigDecimal, CHF only): `plus`, `minus`, `percent`, `min`, `roundTo5Rappen()`, `isZero`.
