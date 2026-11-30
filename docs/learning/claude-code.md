@@ -5,6 +5,8 @@ Each time I change CLAUDE.md, an agent, a skill, a rule or a hook: date, what, w
 | Date | Change | Why | Result | Exam task |
 |---|---|---|---|---|
 | 2026-11-28 | Initial scaffold: root + backend + frontend CLAUDE.md, rules (testing, api), 4 agents, 4 skills, 5 hooks | Start of project | — | 3.1, 3.2, 3.3, 1.5 |
+| 2026-11-29 | (no change) `deny: Bash(rm -rf *)` blocked an agent command | Permission rule worked as designed | Agent retried without `rm` | 1.5 |
+| 2026-12-01 | `quick-verify.sh` Stop hook ignores changes under `/domain/` | During TDD my domain code and tests are red on purpose; the hook blocked the agent after every answer although it may not touch those files | Hook checks only agent-owned backend changes | 1.5 |
 
 ## Exam mapping (from ../ccar-f exam guide)
 - 3.1 CLAUDE.md hierarchy & @import → `CLAUDE.md` imports `@docs/plans/NOW.md`; nested `backend/CLAUDE.md`, `frontend/CLAUDE.md`.

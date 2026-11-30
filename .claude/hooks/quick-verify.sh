@@ -11,11 +11,17 @@ root="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 cd "$root" || exit 0
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0
 
-changed="$(git status --porcelain 2>/dev/null)"
+changed="$(git status --porcelain --untracked-files=all 2>/dev/null)"
 [ -z "$changed" ] && exit 0
 log="$(mktemp -t klarclaim-verify)"
 
-if printf '%s\n' "$changed" | grep -q 'backend/' && [ -x backend/mvnw ]; then
+# Changed backend paths (strip the 2-letter status; for renames keep the new path).
+backend_changed="$(printf '%s\n' "$changed" | cut -c4- | sed 's/.* -> //' | grep '^backend/')"
+# The human writes domain code and its tests by hand, TDD style: they are red on purpose
+# until the human finishes, and the agent may not touch them. So only other backend changes block.
+agent_backend="$(printf '%s\n' "$backend_changed" | grep -v '/domain/')"
+
+if [ -n "$agent_backend" ] && [ -x backend/mvnw ]; then
   if ! (cd backend && ./mvnw -q -Dgroups=unit test) >"$log" 2>&1; then
     echo "quick-verify: backend compilation or unit tests failed. Fix before finishing:" >&2
     tail -40 "$log" >&2
