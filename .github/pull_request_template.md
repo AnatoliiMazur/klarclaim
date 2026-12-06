@@ -4,7 +4,7 @@
 ## Why
 
 ## AI usage
-<!-- Which parts did Claude write (agent names)? What did I write by hand? -->
+<!-- Which parts did Claude write (agent names)? What did I decide, review or change? -->
 
 ## How I verified
 <!-- Tests added/run, manual checks, reviewer findings fixed -->
@@ -13,6 +13,6 @@
 
 ## Checklist
 - [ ] Tests were committed red before the implementation
-- [ ] I read every hunk of this diff
+- [ ] I reviewed this PR and read the tutor explanation
 - [ ] `./mvnw verify` / `npm test` green locally
 - [ ] Spec status updated, `docs/ai-usage.md` line added

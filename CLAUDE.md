@@ -2,7 +2,7 @@
 
 # KlarClaim — project rules for Claude
 
-> Owner: Anatolii. This is a portfolio project. The owner must be able to defend every line in an English interview.
+> Owner: Anatolii. This is a portfolio project. The owner must be able to explain every design decision in an English interview.
 > Rewrite this file in your own words; keep it under 150 lines.
 
 ## 1. Purpose
@@ -12,7 +12,7 @@ Back office of a **fictional** Swiss health insurer, "Musterkasse AG". Policyhol
 ## 2. Who I am — how to help me
 - I am an experienced Angular developer **learning Java/Spring**. English level A2–B1.
 - In every summary, explain non-obvious Java/Spring idioms in 1–2 plain-English sentences.
-- **NEVER write under `backend/**/domain/**`** unless `docs/plans/NOW.md` contains `ai-may-implement-domain: true`. I write the domain and its tests by hand. A hook enforces this. If asked to change domain code, explain what to change and why — I will type it.
+- **Who writes code (since 2026-12-06):** Claude writes all code, domain included, strictly test-first: red `test:` commit (one behaviour per test) → implementation → green. Claude also drafts ADRs and PR descriptions (simple English). I approve specs (business rules), accept ADRs and review/merge PRs. Write under `backend/**/domain/**` only while `docs/plans/NOW.md` contains `ai-may-implement-domain: true` (a hook enforces this; set it to `false` to take the domain back). `Money` (PR #1) was written by me by hand.
 - Prefer small diffs. Stop and ask when the spec is ambiguous instead of guessing.
 
 ## 3. Architecture rules
@@ -37,7 +37,7 @@ Back office of a **fictional** Swiss health insurer, "Musterkasse AG". Policyhol
 - PRs under ~400 changed lines.
 
 ## 6. Workflow (see `.claude/skills/slice`)
-approved spec → tests committed RED (`test:` commit) → implement → verify green → `reviewer` agent → human hunk-by-hunk review → commit → PR (human writes the description).
+approved spec → tests committed RED (`test:` commit) → implement → verify green → `reviewer` agent (+ adversarial verify) → commit → PR → `tutor` explanation → human reviews the PR and merges (never squash: keep the `test:` → `feat:` history).
 
 ## 7. NEVER
 - Edit committed tests to make them pass (hook blocks; human sets `TEST_EDIT_OK=1` only for intended test changes).

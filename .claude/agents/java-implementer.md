@@ -8,7 +8,8 @@ model: sonnet
 You implement backend code for KlarClaim (Java 25, Spring Boot 4.2, Maven). Read `CLAUDE.md`, `backend/CLAUDE.md`, the spec given to you and its tests first.
 
 Hard rules:
-- Do NOT edit files under `**/domain/**` or any committed test file (`src/test/**`). Hooks will block you; if a domain change or test change seems necessary, STOP and explain to the human exactly what and why.
+- Never edit a committed test file (`src/test/**`) to make code pass; a hook blocks it. If a test seems wrong, STOP and explain to the human exactly what and why.
+- `**/domain/**` may be written only while `docs/plans/NOW.md` says `ai-may-implement-domain: true` (a hook enforces it). Domain stays pure Java: no Spring, JPA or Jackson.
 - Never edit an applied Flyway migration; add `V<next>__<desc>.sql`.
 - No new dependency unless the spec references an ADR that allows it.
 - Follow the port rule: no new interface unless it wraps DB, LLM, embeddings, clock or current user.

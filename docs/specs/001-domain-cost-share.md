@@ -1,8 +1,7 @@
 # 001 — Domain: deductible and co-pay calculation (adults)
 
 Status: Approved
-Owner: Anatolii (domain + tests written by hand)
-ai-may-implement-domain: false
+Owner: Anatolii (business rules). `Money` written by hand; the rest by Claude, test-first (since 2026-12-06).
 Milestone: W1 (30.11–06.12.2026)
 
 ## User story
@@ -51,7 +50,7 @@ Negative cases:
 - No Spring, no JPA, no static `now()`.
 
 ## Test list
-- Domain (written by the human): rows 1–7 as one `@ParameterizedTest` + negative cases; `Money` arithmetic and rounding tests.
+- Domain: rows 1–8 as one `@ParameterizedTest` + negative cases (one test each); `Money` arithmetic and rounding tests.
 - Adapter / IT: none in this slice.
 - PIT target on `claims.domain`: ≥ 70% (W2).
 

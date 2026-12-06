@@ -17,9 +17,14 @@ log="$(mktemp -t klarclaim-verify)"
 
 # Changed backend paths (strip the 2-letter status; for renames keep the new path).
 backend_changed="$(printf '%s\n' "$changed" | cut -c4- | sed 's/.* -> //' | grep '^backend/')"
-# The human writes domain code and its tests by hand, TDD style: they are red on purpose
-# until the human finishes, and the agent may not touch them. So only other backend changes block.
-agent_backend="$(printf '%s\n' "$backend_changed" | grep -v '/domain/')"
+# While the human owns the domain (ai-may-implement-domain: false), domain code and its tests
+# are red on purpose during the human's TDD and the agent may not touch them, so they do not block.
+# When Claude writes the domain (flag true), every backend change is checked.
+if grep -q '^ai-may-implement-domain: *true' docs/plans/NOW.md 2>/dev/null; then
+  agent_backend="$backend_changed"
+else
+  agent_backend="$(printf '%s\n' "$backend_changed" | grep -v '/domain/')"
+fi
 
 if [ -n "$agent_backend" ] && [ -x backend/mvnw ]; then
   if ! (cd backend && ./mvnw -q -Dgroups=unit test) >"$log" 2>&1; then

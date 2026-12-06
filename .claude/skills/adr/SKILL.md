@@ -1,14 +1,14 @@
 ---
 name: adr
-description: Create a new Architecture Decision Record (MADR format) in docs/adr/ with the next number. The human writes the content.
+description: Draft a new Architecture Decision Record (MADR format) in docs/adr/ with the next number. Claude writes the draft from the project context; the human reviews it and sets Status to Accepted.
 argument-hint: "<decision title>"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Write
+allowed-tools: Read, Glob, Grep, Write
 ---
 
-Create an ADR titled: $ARGUMENTS
+Draft an ADR titled: $ARGUMENTS
 
 1. Find the highest number in `docs/adr/NNNN-*.md` and use the next one (4 digits).
-2. Copy `docs/adr/0000-template.md` to `docs/adr/NNNN-<kebab-title>.md`, fill the title, date (today) and `Status: Proposed`. Leave every section body as the template's guiding questions.
-3. Do NOT write the decision for the human. Instead, under each section add 2–3 short **questions** that help the human think (e.g. "What would break if we chose option B?").
-4. Tell the human: "Write it in your own English first. Then ask me to check grammar only — I will not change the meaning."
+2. Read `docs/adr/0000-template.md`, `CLAUDE.md`, related specs and earlier ADRs. Base every statement on the real project (versions from `backend/pom.xml`, rules from `CLAUDE.md`, decisions in specs). Do not invent facts; mark anything unverified as "to verify".
+3. Write `docs/adr/NNNN-<kebab-title>.md` from the template: title, today's date, `Status: Proposed`, `Author: Claude (draft), reviewed by Anatolii`. Fill Context, at least 2 real Options with pros/cons, Decision with the reason, Consequences (good, bad, signal to revisit), Links.
+4. Simple, short English (the owner is B1 and must be able to explain it in an interview). Under one page.
+5. Tell the human what to check: the decision and its reasons, anything marked "to verify". Only the human sets `Status: Accepted`.

@@ -11,8 +11,8 @@
 | **Live demo** | _coming in v0.1 (January 2027)_ |
 | **Stack** | Angular 22 · Spring Boot 4.2 (Java 25) · PostgreSQL 18 + pgvector · Keycloak (OIDC/PKCE) · Claude API · Docker · GitHub Actions |
 | **Architecture** | Modular monolith, hexagonal (ports & adapters) per module, boundaries enforced by ArchUnit — see [`docs/adr`](docs/adr) |
-| **Quality** | Domain written test-first by hand, mutation testing (PIT), Testcontainers, Playwright + axe, retrieval eval in CI |
-| **How AI was used** | Built with a documented Claude Code workflow: specs → tests committed first → subagents implement → review → I review every hunk. Honest log: [`docs/ai-usage.md`](docs/ai-usage.md) |
+| **Quality** | Strict test-first (red `test:` commit before every `feat:`), mutation testing (PIT), Testcontainers, Playwright + axe, retrieval eval in CI |
+| **How AI was used** | Built with Claude Code as the main coder, under a documented process: I approve the spec (business rules) → Claude commits failing tests first → implements → multi-agent review with adversarial verification → I review and merge the PR. The first class (`Money`) I wrote by hand to learn Java. Honest log: [`docs/ai-usage.md`](docs/ai-usage.md) |
 
 ## Roadmap
 - [ ] v0.0.1 — Domain: deductible, co-pay, claim state machine, four-eyes policy
