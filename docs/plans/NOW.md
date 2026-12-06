@@ -1,16 +1,17 @@
 # NOW
 
 Milestone: **M0 — setup** (28.11–30.11.2026) → next: **W1 — Money & cost share** (30.11–06.12)
-ai-may-implement-domain: false
+ai-may-implement-domain: true
 
-Done in M0:
-- Spring Boot 4.2.0 skeleton in `backend/` (Java 25, Maven wrapper), `/actuator/health` UP.
-- CI on GitHub Actions (`./mvnw verify`), green badge in README, build without warnings.
+Done:
+- M0: Spring Boot 4.2.0 skeleton, CI on GitHub Actions, green badge, build without warnings.
+- W1: spec 001 Approved (Decisions 1–3); `Money` value object written by hand, test-first (PR #1, in review).
+- 2026-12-06: process change — Claude writes all code test-first; I approve specs and review PRs.
 
 Next 3 tasks:
-1. ADR-0001 (modular monolith + hexagonal + port rule) and ADR-0002 (versions) — written by me via `/adr`.
-2. Spec 001: answer the open questions (rounding step, input with > 2 decimals), add missing rows, set `Status: Approved`.
-3. W1 start: `Money` value object, tests first, by hand (red `test:` commit before the code).
+1. Finish PR #1: review follow-ups (rounding row 29.925, rule for "33.330", final newlines), merge without squash.
+2. `CostShareRules` + `ReimbursementCalculator` (spec 001 rows 1–8 + negative cases) — red tests first.
+3. ADR-0001 (modular monolith + hexagonal + port rule) and ADR-0002 (versions).
 
 Blockers / open questions:
 - Legal check before making the repo public (details in `private/`).

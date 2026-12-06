@@ -12,7 +12,7 @@ Process:
 2. Pick the next free number `NNN` and create `docs/specs/NNN-<kebab-title>.md` from the template with `Status: Draft`.
 3. Write acceptance criteria as Given/When/Then with **concrete Swiss examples** (CHF amounts, de-CH formatting, roles POLICYHOLDER/HANDLER/ADMIN). Include negative cases: wrong role, other user's data (IDOR), invalid state transition, version conflict, four-eyes self-approval.
 4. List the API contract (method, path, request/response records, status codes, ProblemDetail codes) and data changes (new Flyway migration, never edits of applied ones).
-5. Write a test list split into: domain (written by the human), adapter/IT, UI/E2E.
+5. Write a test list split into: domain (one behaviour per test, hand-computed literal values), adapter/IT, UI/E2E.
 6. Add "Out of scope" and "Open questions for the human". Do not invent business rules — if Swiss law or the product rule is unclear, ask in Open questions.
 7. Keep it short: one slice ≈ one PR (< 400 changed lines). If bigger, propose a split.
 

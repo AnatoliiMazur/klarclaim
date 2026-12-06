@@ -3,7 +3,7 @@
 Stack: Java 25 (Temurin), Spring Boot 4.2.x, Maven wrapper, PostgreSQL 18 + pgvector, Flyway, Spring Security 7 (OAuth2 resource server, lambda DSL), JUnit 6 + AssertJ, Testcontainers 2.x, ArchUnit, PIT.
 
 ## Package layout
-`ch.klarclaim.<module>.domain` — pure Java, hand-written by the owner. No Spring/JPA/Jackson imports.
+`ch.klarclaim.<module>.domain` — pure Java, test-first (red `test:` commit before code). No Spring/JPA/Jackson imports.
 `ch.klarclaim.<module>.application` — use cases (plain classes), port interfaces (`*Port`, `*Repository`).
 `ch.klarclaim.<module>.adapter.in.web` — controllers + request/response records.
 `ch.klarclaim.<module>.adapter.out.<tech>` — JPA entities + mappers, JDBC, Claude, embeddings.

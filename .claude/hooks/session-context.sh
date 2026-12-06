@@ -10,5 +10,6 @@ grep -l -E '^Status: *(Draft|Approved)' docs/specs/[0-9]*.md 2>/dev/null | grep 
 if [ -f docs/eval/latest.txt ]; then
   echo "Last retrieval eval: $(head -1 docs/eval/latest.txt)"
 fi
-echo "Reminder: domain code and its tests are written by the human; committed tests are locked."
+echo "Domain: $(grep -m1 -o 'ai-may-implement-domain: *[a-z]*' docs/plans/NOW.md 2>/dev/null || echo 'ai-may-implement-domain: false') (true = Claude writes domain code test-first)."
+echo "Reminder: test-first (red test: commit before code); committed tests are locked."
 exit 0
