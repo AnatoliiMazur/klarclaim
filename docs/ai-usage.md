@@ -24,4 +24,4 @@
 | 2026-11-28/30 | M0 setup | Spring Boot skeleton, CI workflow, Mockito agent fix, project scaffold | Reviewed and approved each change | — |
 | 2026-12-03 | #1 `Money` (spec 001) | Explained Java concepts, reviewed my code (3 lenses + adversarial verify), found a weak rounding test row | Wrote `Money` and `MoneyTest` by hand, test-first | AI had committed my empty files into a docs commit by mistake and broke CI; it fixed it |
 | 2026-12-06 | Process change | — | Decided Claude writes all code from now on, test-first | — |
-| 2026-12-08 | #2 `Money` review follow-ups | Red test (`33.330` accepted, tie row `29.925`), then the fix with `stripTrailingZeros()` | Decided the business rule: trailing zeros are accepted; reviewed the PR | — |
+| 2026-12-08 | #2 `Money` review follow-ups | Red test (`33.330` accepted, tie row `29.925`), then the fix with `stripTrailingZeros()` | Decided the business rule: trailing zeros are accepted | Reviewer agent: no blocking issues; suggested pinning `33.3330` → rejected (added) |
