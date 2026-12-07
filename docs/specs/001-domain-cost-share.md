@@ -40,8 +40,14 @@ Negative cases:
 
 ## Decisions (owner, 30.11.2026)
 1. **Rounding:** only the final payout is rounded to 0.05 (`HALF_UP`). The deductible part is exact; the co-pay part = bill − deductible part − rounded payout, so it absorbs the rounding difference and the three parts always add up to the bill.
-2. **More than 2 decimals:** rejected, not normalised. A bill never has fractions of a Rappen, so it is an input error; silently fixing money is dangerous. The UI and the API (Bean Validation) also check it, but `Money` is the last line of defence.
+2. **More than 2 decimals:** rejected, not normalised. A bill never has fractions of a Rappen, so it is an input error; silently fixing money is dangerous. The UI and the API (Bean Validation) also check it, but `Money` is the last line of defence. *Updated 06.12.2026:* trailing zeros do not count — `"33.330"` is the same amount as `33.33` and is accepted (only real fractions of a Rappen, like `33.333`, are rejected). This also matches Bean Validation `@Digits`, which ignores trailing zeros.
 3. **Intermediate amounts** (e.g. 10% of 33.33 = 3.333): `Money` always holds exactly 2 decimals. The calculator does intermediate maths in plain `BigDecimal` and turns the result into `Money` only through rounding to 0.05. So every `Money` object is always valid, and `equals` is safe.
+4. **Payout never exceeds what is left after the deductible** (06.12.2026): payout = min(rounded payout, bill − deductible part). Example: co-pay cap reached, bill 100.03 → rounded payout would be 100.05, so the payout is 100.03 and the co-pay part is 0.00. Without this rule the payout could be larger than the bill and the co-pay part negative. HALF_UP rounding (Decision 1) still applies whenever there is a co-pay.
+
+| # | Deductible | Deductible already used | Co-pay already paid | Bill | Expected payout | Why |
+|---|---|---|---|---|---|---|
+| 9 | 300 | 300 | 700 | 100.03 | **100.03** | Cap reached; rounding would give 100.05 > bill, so Decision 4 limits it to 100.03 |
+| 10 | 300 | 250 | 700 | 100.03 | **50.03** | 50 finishes the deductible; cap reached; 50.03 would round to 50.05 > 50.03 left, so 50.03 |
 
 ## Design (owner decides; suggestions only)
 - `Money` (record wrapping BigDecimal, CHF only): `plus`, `minus`, `percent`, `min`, `roundTo5Rappen()`, `isZero`.
@@ -50,7 +56,7 @@ Negative cases:
 - No Spring, no JPA, no static `now()`.
 
 ## Test list
-- Domain: rows 1–8 as one `@ParameterizedTest` + negative cases (one test each); `Money` arithmetic and rounding tests.
+- Domain: rows 1–10 as one `@ParameterizedTest` + negative cases (one test each); `Money` arithmetic and rounding tests (incl. `29.925 → 29.95`, a tie that tells HALF_UP from HALF_EVEN) and `"33.330"` accepted as `33.33`.
 - Adapter / IT: none in this slice.
 - PIT target on `claims.domain`: ≥ 70% (W2).
 
