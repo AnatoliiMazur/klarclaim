@@ -37,6 +37,13 @@ class MoneyTest {
     }
 
     @Test
+    void rejects_fraction_of_rappen_even_with_trailing_zero() {
+        String input = "33.3330";
+
+        assertThatThrownBy(() -> Money.chf(input)).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
     void amounts_with_different_scale_are_equal() {
         String oneDecimalInput = "1.0";
         String twoDecimalsInput = "1.00";
