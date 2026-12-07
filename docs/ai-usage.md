@@ -12,11 +12,11 @@
 ## Summary (update weekly)
 | Metric | Value |
 |---|---|
-| PRs merged | 0 |
-| PRs where AI wrote most of the code | 0 |
+| PRs merged | 1 |
+| PRs where AI wrote most of the code | 0 (#1 hand-written; from #2 on, Claude writes the code) |
 | AI diffs I rejected or rewrote | 0 |
-| Bugs/AI mistakes caught in review | 0 |
-| Changes to CLAUDE.md / agents / skills / hooks | 0 |
+| Bugs/AI mistakes caught in review | 2 (empty files swept into a docs commit; a weak rounding test row) |
+| Changes to CLAUDE.md / agents / skills / hooks | 4 |
 
 ## Log
 | Date | PR / slice | What AI did | What I did | What I caught / changed |
@@ -24,3 +24,4 @@
 | 2026-11-28/30 | M0 setup | Spring Boot skeleton, CI workflow, Mockito agent fix, project scaffold | Reviewed and approved each change | — |
 | 2026-12-03 | #1 `Money` (spec 001) | Explained Java concepts, reviewed my code (3 lenses + adversarial verify), found a weak rounding test row | Wrote `Money` and `MoneyTest` by hand, test-first | AI had committed my empty files into a docs commit by mistake and broke CI; it fixed it |
 | 2026-12-06 | Process change | — | Decided Claude writes all code from now on, test-first | — |
+| 2026-12-08 | #2 `Money` review follow-ups | Red test (`33.330` accepted, tie row `29.925`), then the fix with `stripTrailingZeros()` | Decided the business rule: trailing zeros are accepted; reviewed the PR | — |
