@@ -66,3 +66,5 @@ Children, hospital days, persistence, REST, UI, multiple currencies.
 ## Open questions for the human
 1. ~~Rounding: round only the final payout, or each part?~~ → answered, see Decision 1.
 2. Does the co-pay cap count per policyholder per calendar year even if the deductible level changed mid-year? (Assume no mid-year change in MVP.)
+3. `Money` accepts negative amounts (e.g. `-0.01`); `minus` may need them for intermediate results. A **bill** must be > 0 (negative cases above). Should `Money` itself forbid negatives, or only the calculator inputs? (Review of #2; current behaviour: negatives allowed.)
+4. For the API slice: a maximum CHF amount / digit limit (`@Digits(integer=…, fraction=2)`)? Without it, inputs like `1E+100000000` reach `Money` and cost seconds of CPU. Decide in the REST spec.

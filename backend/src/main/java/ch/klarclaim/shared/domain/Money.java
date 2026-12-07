@@ -9,7 +9,8 @@ public record Money(BigDecimal amount) {
 
     public Money {
         Objects.requireNonNull(amount, "amount must not be null");
-        if (amount.scale() > 2) {
+        // Trailing zeros do not count: "33.330" is 33.33 (spec 001, Decision 2).
+        if (amount.stripTrailingZeros().scale() > 2) {
             throw new IllegalArgumentException("CHF amount must have at most 2 decimals: " + amount);
         }
         amount = amount.setScale(2);
